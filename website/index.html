@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuickKit Store</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}header{background:#111827;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}.logo{font-size:24px;font-weight:800}.logo span{color:#60a5fa}button,.buy{background:#2563eb;color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}.hero{background:linear-gradient(135deg,#111827,#1d4ed8);color:white;padding:75px 5%}.hero h1{font-size:clamp(38px,7vw,64px);max-width:750px}.hero p{max-width:650px;font-size:18px;line-height:1.6;color:#dbeafe}.section{max-width:1100px;margin:auto;padding:50px 5%}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.card{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:22px;box-shadow:0 8px 24px #0000000b}.icon{font-size:50px}.price{font-size:22px;font-weight:800;margin:14px 0}.buy{width:100%}.chat{position:fixed;right:18px;bottom:18px}.chatbox{display:none;background:white;width:300px;height:350px;border-radius:15px;box-shadow:0 10px 40px #0004;margin-bottom:10px;overflow:hidden}.chathead{background:#111827;color:white;padding:14px;font-weight:bold}.messages{height:250px;overflow:auto;padding:12px}.msg{padding:8px;border-radius:9px;margin:6px 0;background:#e5e7eb;font-size:14px}.user{background:#2563eb;color:white;margin-left:30px}.chat input{padding:12px;width:68%;border:1px solid #ddd}.cart{display:none;position:fixed;inset:0;background:#0008}.panel{background:white;max-width:420px;margin-left:auto;height:100%;padding:25px;overflow:auto}.close{float:right;background:none;color:#111;font-size:25px}
+</style></head><body>
+<header><div class="logo">Quick<span>Kit</span> Store</div><button onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button></header>
+<section class="hero"><h1>Digital tools that make life easier.</h1><p>Instant-use planners and templates for students, job seekers, personal budgeting and small businesses.</p></section>
+<section class="section"><h2>Shop our kits</h2><div class="products" id="products"></div></section>
+<section class="section"><h2>How it works</h2><p>Choose a product → add it to your cart → complete checkout → receive your digital download. Payment integration is intentionally left as a placeholder until you connect your chosen payment provider.</p></section>
+<div class="chat"><div class="chatbox" id="chatbox"><div class="chathead">QuickKit Assistant 🤖</div><div class="messages" id="messages"><div class="msg">Hi! Ask me which product is right for you.</div></div><div><input id="q" placeholder="Ask a question" onkeydown="if(event.key==='Enter')send()"><button onclick="send()">Send</button></div></div><button onclick="toggleChat()">💬</button></div>
+<div class="cart" id="cart"><div class="panel"><button class="close" onclick="closeCart()">×</button><h2>Your Cart</h2><div id="items"></div><h3 id="total">Total: R0</h3><button onclick="checkout()">Continue to checkout</button></div></div>
+<script>
+const products=[
+{name:"Ultimate Study Planner",price:49,icon:"📚",file:"Ultimate_Study_Planner.pdf",desc:"Plan revision, assignments and exams."},
+{name:"Monthly Budget Kit",price:59,icon:"💰",file:"Monthly_Budget_Kit.pdf",desc:"Track spending, savings and monthly goals."},
+{name:"CV Starter Pack",price:69,icon:"💼",file:"CV_Starter_Pack.pdf",desc:"Organise your CV and job application."},
+{name:"Social Media Content Kit",price:79,icon:"📱",file:"Social_Media_Content_Kit.pdf",desc:"Plan content for creators and small businesses."}];
+let cart=[];
+document.getElementById("products").innerHTML=products.map((p,i)=>`<div class="card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">R${p.price}</div><button class="buy" onclick="add(${i})">Add to cart</button></div>`).join("");
+function add(i){cart.push(products[i]);update();openCart()}
+function update(){document.getElementById("count").textContent=cart.length;document.getElementById("items").innerHTML=cart.length?cart.map((p,i)=>`<p><b>${p.name}</b> — R${p.price} <button onclick="removeItem(${i})">Remove</button></p>`).join(""):"<p>Your cart is empty.</p>";document.getElementById("total").textContent="Total: R"+cart.reduce((a,p)=>a+p.price,0)}
+function removeItem(i){cart.splice(i,1);update()}
+function openCart(){document.getElementById("cart").style.display="block";update()}
+function closeCart(){document.getElementById("cart").style.display="none"}
+function checkout(){alert("Demo checkout: connect a real payment provider before accepting customer payments.")}
+function toggleChat(){let x=document.getElementById("chatbox");x.style.display=x.style.display==="block"?"none":"block"}
+function send(){let q=document.getElementById("q"),t=q.value.toLowerCase();if(!t)return;let m=document.getElementById("messages");m.innerHTML+=`<div class="msg user">${q.value}</div>`;let r="I can help with Study, Budget, CV and Social Media kits.";if(t.includes("study"))r="The Study Planner is R49.";else if(t.includes("budget")||t.includes("money"))r="The Budget Kit is R59.";else if(t.includes("cv")||t.includes("job"))r="The CV Starter Pack is R69.";else if(t.includes("social")||t.includes("business"))r="The Social Media Content Kit is R79.";else if(t.includes("best"))r="For school choose Study; for money choose Budget; for jobs choose CV; for business choose Social Media.";m.innerHTML+=`<div class="msg">${r}</div>`;m.scrollTop=m.scrollHeight;q.value=""}
+</script></body></html>

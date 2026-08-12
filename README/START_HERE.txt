@@ -1,0 +1,26 @@
+QUICKKIT STORE — COMPLETE STARTER PACK
+
+What is included:
+- website/index.html — working storefront with product cards, cart and basic sales assistant
+- products/Ultimate_Study_Planner.pdf
+- products/Monthly_Budget_Kit.pdf
+- products/CV_Starter_Pack.pdf
+- products/Social_Media_Content_Kit.pdf
+
+IMPORTANT:
+This is a complete local starter store, but checkout is deliberately a DEMO. Do not advertise that customers can pay until a real payment provider and automatic delivery system are connected.
+
+HOW TO RUN:
+1. Extract the ZIP.
+2. Open website/index.html in Chrome, Edge or Safari.
+3. Browse products and test the cart and assistant.
+
+NEXT PRODUCTION STEPS:
+1. Choose a payment provider available to you.
+2. Connect checkout to that provider.
+3. Configure automatic email/download delivery after confirmed payment.
+4. Replace the demo assistant with a production AI/chat integration if desired.
+5. Add your business details, terms, privacy policy and refund policy.
+6. Test the full customer journey before launch.
+
+The included products are starter templates and should be reviewed/customized before commercial sale.
